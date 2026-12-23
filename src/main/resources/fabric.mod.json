@@ -3,7 +3,7 @@
 	"id": "essential-sponge",
 	"version": "${version}",
 	"name": "Essential Sponge",
-	"description": "Wet sponges can be dryed using dripstones. Sponges can be wet by crafting or when raining.",
+	"description": "Wet sponges can be dried using dripstone. Sponges can be wetted by crafting or when it rains.",
 	"authors": ["Fabien Gigante"],
 	"contact": {
 		"homepage": "https://github.com/fabien-gigante/EssentialSpongeMod",
@@ -25,8 +25,5 @@
 		"minecraft": ">=26.4.1",
 		"java": ">=25",
 		"fabric-api": "*"
-	},
-	"suggests": {
-		"another-mod": "*"
 	}
 }
