@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:sponge"
-    },
-    {
-      "item": "minecraft:water_bucket"
-    }
+    "minecraft:sponge",
+    "minecraft:water_bucket"
   ],
   "result": {
     "count": 1,

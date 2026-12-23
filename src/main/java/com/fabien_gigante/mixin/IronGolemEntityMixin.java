@@ -1,11 +1,12 @@
 package com.fabien_gigante.mixin;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -28,12 +29,13 @@ public abstract class IronGolemEntityMixin extends Entity {
 			Level world = this.level();
 			if (!player.getAbilities().instabuild)
 				itemStack.shrink(1);
-			if (!world.isClientSide && this.random.nextFloat() < 0.125f) {
+			if (!world.isClientSide() && this.random.nextFloat() < 0.125f) {
 				this.playSound(SoundEvents.IRON_GOLEM_ATTACK, .5F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 2.0F);
-				this.spawnAtLocation(Items.IRON_NUGGET);
+				if (world instanceof ServerLevel serverLevel)
+					this.spawnAtLocation(serverLevel, Items.IRON_NUGGET);
 				this.gameEvent(GameEvent.ENTITY_PLACE);
 			}
-			cir.setReturnValue(InteractionResult.sidedSuccess(world.isClientSide));
+			cir.setReturnValue(InteractionResult.SUCCESS);
 		}
 	}
 }
